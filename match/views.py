@@ -4,6 +4,7 @@ import secrets
 import string
 
 # git test를 할거임
+# 아래 폴더에 커밋
 
 # def ad_login(request):
 #     return render(request,'match/00_admin_login.html')
