@@ -1,0 +1,134 @@
+{% extends '00_base.html' %}
+
+    {% block title %}전체 참가자 조회{% endblock %}
+
+
+    {% block content %}
+
+    <style>
+        .list-wrap {
+            width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 제목 */
+        .list-wrap h1 {
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 30px;
+        }
+
+        /* 검색 영역 */
+        .search-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            box-sizing: border-box;
+            width: 250px;
+            height: 40px;
+
+            padding: 10px 12px;
+
+            border: 1px solid #ccc;
+            border-radius: 5px;
+
+            font-size: 14px;
+        }
+
+        .search-box button {
+    
+            height: 40px;
+            
+            padding: 10px 20px;
+
+            
+            border: none;
+            border-radius: 5px;
+
+            background-color: #222;
+            color: white;
+
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background-color: #555;
+        }
+
+        /* 참가자 표 */
+        .player-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+
+            background-color: white;
+        }
+
+        .player-table th {
+            padding: 12px;
+
+            background-color: #222;
+            color: white;
+
+            font-weight: normal;
+        }
+
+        .player-table td {
+            padding: 12px;
+            text-align: center;
+
+            border-bottom: 1px solid #ddd;
+        }
+
+        .player-table tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+
+    <div class="list-wrap">
+    <h1>전체 참가자</h1>
+    {% if error %}
+    <script>
+        alert("{{ error }}");
+        location.href = "{% url 'match:all_players' %}";
+    </script>
+    {% endif %}
+    <form method="post" action="{% url 'match:search' %}" class="search-box">
+        {% csrf_token %}
+        <input type="text" name="confirmation_code" placeholder="개인코드 입력 및 조회">
+        <button type="submit">이동</button>
+    </form>
+    <br>
+    <table class="player-table">
+        <tr>
+            <th>팀</th>
+            <th>이름</th>
+            <th>나이</th>
+            <th>성별</th>
+            <th>벨트</th>
+            <th>체급</th>
+        </tr>
+        {% for p in players %}
+        <tr>
+            <td>{{p.team}}</td>
+            <td>{{p.name}}</td>
+            <td>{{p.age_group}}</td>
+            <td>{{p.gender}}</td>
+            <td>{{p.belt}}</td>
+            <td>{{p.weight_class}}</td>
+        </tr>
+        {%endfor%}
+    </table>
+    </div>
+    
+    {% endblock %}

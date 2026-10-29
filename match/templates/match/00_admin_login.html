@@ -1,0 +1,19 @@
+{% extends '00_base.html' %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}관리자 로그인{% endblock %}</title>
+</head>
+
+<body>
+    {% block content %}
+    <h1>관리자 로그인</h1>
+    <input type="id" id="admin" value="admin">
+    <input type="password" id="admin" placeholder="password">
+    {% endblock %}
+</body>
+
+</html>

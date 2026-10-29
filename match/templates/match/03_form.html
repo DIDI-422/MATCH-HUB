@@ -1,0 +1,157 @@
+{% extends '00_base.html' %}
+
+{% block title %}참가 신청{% endblock %}
+
+{%block content%}
+
+    <style>
+        .form-wrap {
+            width: 800px;
+            margin: 0 auto;
+
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* 제목 */
+        .form-wrap h1 {
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 30px;
+        }
+
+        /* 입력 영역 */
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .form-row label {
+            width: 100px;
+            font-weight: bold;
+            text-align: right;
+            padding-right: 15px;
+        }
+
+        .form-row input[type="text"] {
+            width: 350px;
+            padding: 10px 12px;
+
+            border: 1px solid #ccc;
+            border-radius: 5px;
+
+            font-size: 14px;
+        }
+
+        /* 라디오 영역 */
+        .radio-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .radio-title {
+            width: 100px;
+            font-weight: bold;
+            text-align: right;
+            padding-right: 15px;
+        }
+
+        .radio-group label {
+            margin-right: 15px;
+            font-weight: normal;
+        }
+
+        /* 신청 버튼 */
+        .submit-box {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .submit-box button {
+            width: 200px;
+            padding: 12px;
+
+            border: none;
+            border-radius: 6px;
+
+            background-color: #222;
+            color: white;
+
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-box button:hover {
+            background-color: #555;
+        }
+    </style>
+
+
+    <div class="form-wrap">
+        <h1>참가 신청</h1>
+        <form method="post" action="{% url 'match:success' %}">
+            {% csrf_token %}
+            <div class="form-row">
+                <label for="team">팀/체육관</label>
+                <input id="team" type="text" name="team" placeholder="팀/체육관" required>
+            </div>
+
+            <div class="form-row">
+                <label for="name">이름</label>
+                <input id="name" type="text" name="name" placeholder="이름" required>
+            </div>
+
+            <div class="form-row">
+                <label for="phone">전화번호</label>
+                <input id="phone" type="text" name="phone" placeholder="휴대폰 번호" required>
+            </div>
+
+            <div class="radio-group">
+                <div class="radio-title">연령</div>
+                <input type="radio" name="age_group" value="초등부" required>초등부
+                <input type="radio" name="age_group" value="중등부" >중등부
+                <input type="radio" name="age_group" value="고등부">고등부
+                <input type="radio" name="age_group" value="성인부">성인부
+            </div>
+
+            <div class="radio-group">
+                <div class="radio-title">성별</div>
+                <input type="radio" name="gender" value="남성" required>남
+                <input type="radio" name="gender" value="여성">여<br>
+            </div>
+
+            <div class="radio-group">
+                <div class="radio-title">벨트</div>
+                <input type="radio" name="belt" value="화이트" required>화이트
+                <input type="radio" name="belt" value="블루">블루
+                <input type="radio" name="belt" value="퍼플">퍼플
+                <input type="radio" name="belt" value="브라운">브라운
+                <input type="radio" name="belt" value="블랙">블랙<br>
+            </div>
+
+            <div class="radio-group">
+                <div class="radio-title">체급</div>        
+                <input type="radio" name="weight_class" value="-48kg" required>-48kg
+                <input type="radio" name="weight_class" value="-58kg">-58kg
+                <input type="radio" name="weight_class" value="-64kg">-64kg
+                <input type="radio" name="weight_class" value="-70kg">-70kg
+                <input type="radio" name="weight_class" value="+76kg">+76kg<br>
+            </div>
+
+            <div class="submit-box">
+                <button type="submit">신청하기</button>
+            </div>
+        </form>
+    </div>
+    
+{%endblock%}

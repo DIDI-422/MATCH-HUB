@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}시합 신청{% endblock %}</title>
+    
+    <style>
+        body {
+        margin: 0;
+        background-color: #f5f5f5;
+        font-family: Arial, sans-serif;
+        }
+
+        .wrap {
+        margin: 100px auto;
+        width: 800px;
+        min-height: 500px;
+
+        background-color: white;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .title {
+            width: 500px;
+            padding: 40px 0;
+
+            text-align: center;
+        }
+
+        .title h1 {
+            margin: 0;
+            font-size: 36px;
+            letter-spacing: 1px;
+        }
+
+        .title p {
+            margin-top: 10px;
+            color: #777;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .menu a {
+            display: inline-block;
+            width: 150px;
+            padding: 15px 0;
+
+            background-color: #222;
+            color: white;
+
+            text-align: center;
+            text-decoration: none;
+
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    {% block content %}
+    <div class="wrap">
+    <div class="title">
+        <h1>FANTASIA BJJ</h1>
+    </div>
+    <div class="menu">
+        <a href="{% url 'match:insert_form' %}">
+            참가신청
+        </a>
+        <a href="{% url 'match:all_players' %}">
+            신청조회
+        </a>
+    </div>
+    {% comment %}
+    <div>
+        <a href="{% url 'match:ad_login' %}">
+            관리자로그인
+        </a>
+    </div>
+    {% endcomment %}
+    </div>
+    {% endblock %}
+</body>
+
+</html>

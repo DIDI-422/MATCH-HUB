@@ -1,0 +1,111 @@
+{% extends '00_base.html' %}
+
+{% block title %}신청 완료{% endblock %}
+
+{%block content%}
+    <style>
+        .success-wrap {
+            width: 600px;
+            margin: 0 auto;
+
+            text-align: center;
+
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* 제목 */
+        .success-wrap h1 {
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+
+        /* 안내 문구 */
+        .success-wrap p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* 확인코드 영역 */
+        .code-box {
+            width: 400px;
+            margin: 0 auto 25px;
+
+            padding: 20px;
+
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .code-box p {
+            /* background-color: #222; */
+            margin: 0;
+            color: #555;
+        }
+
+        .code {
+            display: block;
+
+            margin-top: 10px;
+
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #222;
+        }
+
+        /* 코드 안내 */
+        .notice {
+            margin-bottom: 30px;
+
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* 조회 버튼 */
+        .success-wrap a {
+            display: inline-block;
+
+            padding: 12px 25px;
+            margin-bottom: 30px;
+
+            background-color: #222;
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 6px;
+
+            transition: 0.2s;
+        }
+
+        .success-wrap a:hover {
+            background-color: #555;
+        }
+    </style>
+
+    <div class="success-wrap">
+        <h1>참가 신청 완료</h1>
+        <p>신청이 완료되었습니다.</p>
+        <div class="code-box">
+            <p>개인 확인코드</p>
+            <span class="code">{{confirmation_code}}</span>
+        </div>
+        <p class="notice">
+            참가 신청 조회 및 취소 시 필요한 코드입니다.<br>
+            복사 혹은 캡처해주세요.
+        </p>
+        <a href="{% url 'match:all_players' %}">
+            전체 참가자 조회
+        </a>
+    </div>
+
+{%endblock%}
