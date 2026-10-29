@@ -6,6 +6,8 @@ import string
 # git test를 할거임
 # 아래 폴더에 커밋
 
+# 노트북 >> 학원 데스크탑 pull
+
 # def ad_login(request):
 #     return render(request,'match/00_admin_login.html')
 
