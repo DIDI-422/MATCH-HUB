@@ -8,6 +8,7 @@ import string
 
 # 노트북 >> 학원 데스크탑 pull
 # pull 다시 해보기
+# pull 다시 해보기2
 
 # def ad_login(request):
 #     return render(request,'match/00_admin_login.html')
