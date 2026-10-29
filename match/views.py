@@ -12,7 +12,7 @@ import string
 
 # pull test3
 
-# pull test4
+# pull test4 >> 성공
 
 # def ad_login(request):
 #     return render(request,'match/00_admin_login.html')
