@@ -114,3 +114,10 @@
 | [`match/urls.py`](https://github.com/DIDI-422/MATCH-HUB/blob/main/match/urls.py) | 신청·조회·수정·취소 URL과 뷰 연결 |
 | [`match/views.py`](https://github.com/DIDI-422/MATCH-HUB/blob/main/match/views.py) | 확인 코드 생성, 신청 데이터 조회와 변경 |
 | [`match/templates/match/`](https://github.com/DIDI-422/MATCH-HUB/tree/main/match/templates/match) | 홈, 신청, 완료, 목록, 상세, 수정 화면 |
+
+## 🚀 향후 개선사항
+
+- **관리자 기능 구현** — 관리자 권한을 추가해 참가 신청의 입금 여부, 계체 결과, 승인 상태를 조회·변경할 수 있는 관리 화면 구현
+- **참가자 검색 및 페이지네이션** — 팀, 벨트, 체급, 연령부별 검색 필터를 추가하고, 검색 결과를 페이지 단위로 표시
+- **다중 대회 관리** — 대회 정보와 참가 신청을 분리해 여러 대회의 모집을 동시에 운영하고, 대회별 신청 마감일을 개별 관리
+- **신청 검증 및 중복 등록 방지** — 서버에서 필수 입력과 신청 조건을 검증하고, 대회별 중복 신청 기준을 데이터베이스 제약에 반영 / 신청 저장(POST) → 완료 페이지로 이동(Redirect) → 완료 화면 조회(GET) 흐름을 적용해 새로고침에 따른 신청 재전송 방지
